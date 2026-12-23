@@ -78,20 +78,23 @@
   h2 { font-size: clamp(36px, 6.5vw, 80px); line-height: 1; font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase; }
 
   /* hero */
-  .hero { background: var(--white); padding-top: clamp(104px, 12vw, 160px); }
-  .hero .burst { width: clamp(96px, 16vw, 220px); top: -20px; right: 6%; }
-  .hero .spark { width: clamp(28px, 3vw, 44px); top: 46%; right: 24%; }
-  .hero .checker { right: 0; bottom: 0; width: clamp(144px, 28vw, 420px); height: clamp(112px, 20vw, 300px); }
-  .kicker { margin: 0 0 var(--s2); font-size: clamp(16px, 1.6vw, 20px); font-weight: 700; color: var(--red); }
-  .hero h1 { font-size: clamp(52px, 13vw, 190px); line-height: 0.9; font-weight: 800; letter-spacing: -0.045em; text-transform: uppercase; }
-  .tagline { margin: var(--s4) 0 var(--s2); max-width: 26ch; font-size: clamp(20px, 2vw, 28px); line-height: 1.25; font-weight: 700; }
-  .lede { margin: 0 0 var(--s4); max-width: 54ch; color: var(--dim); font-size: 18px; }
+  .hero { background: var(--white); padding: clamp(64px,8vw,120px) 0; }
+  .hero .in { display:grid; grid-template-columns: 56% 39%; align-items:end; gap:5%; }
+  .kicker { margin:0 0 20px; font-size:clamp(15px,1.4vw,20px); font-weight:700; color:var(--red); }
+  .hero h1 { font-size:min(10.85vw,160px); line-height:.89; font-weight:800; letter-spacing:-.055em; }
+  .lede { max-width:42ch; margin:0 0 24px; font-size:clamp(17px,1.5vw,22px); line-height:1.45; color:var(--dim); }
+  .hero .burst { width:.72em; margin:.1em 0 0 .22em; }
+  nav a[aria-current] { color:var(--red); text-decoration:underline; text-underline-offset:5px; }
   .btns { display: flex; flex-wrap: wrap; gap: var(--s2); }
   .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s3); border: 2px solid var(--ink); border-radius: 999px; background: var(--white); font-weight: 700; text-decoration: none; transition: background-color .15s ease, color .15s ease; }
   .btn:hover { background: var(--blue-soft); }
   .btn.primary { background: var(--red); color: #fff; }
   .btn.primary:hover { background: var(--ink); }
 
+  @media (min-width:761px) and (max-width:1120px) {
+    .hero .btns { gap:10px; }
+    .hero .btn { padding:0 9px; font-size:14px; }
+  }
   /* scrolling word strip */
   .marquee { overflow: hidden; background: var(--ink); color: var(--paper); padding: clamp(16px, 2vw, 26px) 0; }
   .marquee-track { display: flex; width: max-content; animation: marquee 36s linear infinite; }
@@ -140,7 +143,8 @@
   }
 
   /* work */
-  .work-band { background: var(--white); }
+  .work-band { background: var(--white); padding-top:0; }
+  .work-band h2 { border-top:2px solid; padding-top:32px; font-size:clamp(32px,4vw,58px); text-transform:none; }
   .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s6); }
   .work-sub { margin: var(--s8) 0 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
   .work-grid.more { margin-top: var(--s3); }
@@ -256,7 +260,16 @@
     .services-band .checker { display: none; }
     .services-grid { grid-template-columns: 1fr; }
     .service { padding: var(--s3); }
-    .hero { padding-top: 112px; }
+    .hero { padding:48px 0; }
+    .hero .in { grid-template-columns:100%; gap:28px; }
+    .hero h1 { font-size:min(19vw,110px); }
+    .lede { margin-bottom:20px; }
+    .hero .btns { gap:12px; }
+    .hero .btn { padding:0 14px; font-size:14px; }
+    .hero .btn:not(.primary) { padding:0; border:0; text-decoration:underline; text-underline-offset:4px; }
+    .topbar { padding-inline:12px; }
+    nav a { padding:0 5px; }
+    .brand { font-size:18px; }
     .about { grid-template-columns: 1fr; gap: var(--s6); }
     .stack { grid-template-columns: 1fr; }
     .work-grid { grid-template-columns: 1fr; }
@@ -292,8 +305,8 @@
   <div class="topbar">
     <a class="brand" href="#top">alaa<span>.</span>dev</a>
     <nav aria-label="Primary">
-      <a href="#about">About</a>
       <a href="#work">Work</a>
+      <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -302,78 +315,25 @@
 
 <main id="main">
   <section class="band hero" id="top">
-    <div class="burst" aria-hidden="true"></div>
-    <div class="spark" aria-hidden="true"></div>
-    <div class="checker" aria-hidden="true"></div>
     <div class="in">
-      <p class="kicker">Full-Stack Developer in Gaza, Palestine</p>
-      <h1>Alaa<br>Alzammar</h1>
-      <p class="tagline">Building end-to-end software, from database to interface.</p>
-      <p class="lede">I’m a final-year Software Development &amp; Databases student building complete applications across backend, frontend, and mobile.</p>
-      <div class="btns">
-        <a class="btn primary" href="#work">See my work</a>
-        <a class="btn" href="https://github.com/AlaaAlzammar" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/alaa-alzammar-623b07403/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <ul><li>Full-Stack</li><li>REST APIs</li><li>Databases</li><li>Web Apps</li><li>Mobile Apps</li><li>Dashboards</li><li>Arabic &amp; RTL</li></ul>
-      <ul><li>Full-Stack</li><li>REST APIs</li><li>Databases</li><li>Web Apps</li><li>Mobile Apps</li><li>Dashboards</li><li>Arabic &amp; RTL</li></ul>
-    </div>
-  </div>
-
-  <section class="band about-band" id="about">
-    <div class="checker" aria-hidden="true"></div>
-    <div class="in about">
       <div>
-        <span class="chip">About me</span>
-        <h2 class="reveal">Hi, I’m <span class="red">Alaa Alzammar</span></h2>
-        <p>I’m a final-year <strong>Software Development &amp; Databases</strong> student at GTC, focused on building complete software solutions: robust backends, clean interfaces, and mobile apps that work together as one system. I work mainly in <strong>ASP.NET Core</strong> and <strong>React</strong>, with <strong>Flutter</strong> for mobile, and I’m currently extending into AI and machine learning fundamentals.</p>
-        <div class="stack reveal">
-          <div><h3>Backend</h3><ul><li>C#</li><li>ASP.NET Core</li><li>SQL Server</li><li>Entity Framework</li></ul></div>
-          <div><h3>Frontend</h3><ul><li>React</li><li>JavaScript</li><li>HTML5 / CSS3</li><li>Tailwind CSS, Bootstrap</li></ul></div>
-          <div><h3>Mobile &amp; Tools</h3><ul><li>Flutter / Dart</li><li>Git &amp; GitHub</li><li>Visual Studio</li></ul></div>
+        <p class="kicker">Full-stack developer in Gaza, Palestine</p>
+        <h1>Alaa<span aria-hidden="true" class="burst"></span><br>Alzammar</h1>
+      </div>
+      <div>
+        <p class="lede">I build web and mobile apps with ASP.NET Core, React and Flutter. I design databases, write APIs and build interfaces in Arabic and English.</p>
+        <div class="btns">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn" href="https://github.com/AlaaAlzammar" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/alaa-alzammar-623b07403/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
-      <div class="arch-wrap reveal">
-        <div class="arch">
-          <img src="images/alaa.png" alt="Illustrated portrait of Alaa: a woman in a black hijab and light blue top, with red lipstick" width="640" height="689">
-        </div>
-        <div class="burst" aria-hidden="true"></div>
-        <div class="spark" aria-hidden="true"></div>
-      </div>
-    </div>
-    <div class="in tools">
-      <h3 class="tools-title reveal">Tools &amp; technologies</h3>
-      <ul class="tool-grid reveal" aria-label="Tools and technologies">
-        <li class="tool"><svg aria-hidden="true"><use href="#i-csharp"/></svg><span>C#</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-dotnetcore"/></svg><span>ASP.NET Core</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-microsoftsqlserver"/></svg><span>SQL Server</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-entityframeworkcore"/></svg><span>EF Core</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-react"/></svg><span>React</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-nextjs"/></svg><span>Next.js</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-typescript"/></svg><span>TypeScript</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-javascript"/></svg><span>JavaScript</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-html5"/></svg><span>HTML5</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-css3"/></svg><span>CSS3</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-tailwindcss"/></svg><span>Tailwind CSS</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-bootstrap"/></svg><span>Bootstrap</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-flutter"/></svg><span>Flutter</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-dart"/></svg><span>Dart</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-git"/></svg><span>Git</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></li>
-        <li class="tool"><svg aria-hidden="true"><use href="#i-visualstudio"/></svg><span>Visual Studio</span></li>
-      </ul>
     </div>
   </section>
 
   <section class="band work-band" id="work">
     <div class="in">
-      <span class="chip">Projects</span>
-      <h2 class="reveal">Some selected <span class="red">works</span></h2>
+      <h2 class="reveal">Selected <span class="red">projects</span></h2>
 
       <div class="work-grid">
         <article class="project featured reveal">
@@ -513,6 +473,58 @@
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <ul><li>Full-Stack</li><li>REST APIs</li><li>Databases</li><li>Web Apps</li><li>Mobile Apps</li><li>Dashboards</li><li>Arabic &amp; RTL</li></ul>
+      <ul><li>Full-Stack</li><li>REST APIs</li><li>Databases</li><li>Web Apps</li><li>Mobile Apps</li><li>Dashboards</li><li>Arabic &amp; RTL</li></ul>
+    </div>
+  </div>
+
+  <section class="band about-band" id="about">
+    <div class="checker" aria-hidden="true"></div>
+    <div class="in about">
+      <div>
+        <span class="chip">About me</span>
+        <h2 class="reveal">Hi, I’m <span class="red">Alaa Alzammar</span></h2>
+        <p>I’m a final-year <strong>Software Development &amp; Databases</strong> student at GTC, focused on building complete software solutions: robust backends, clean interfaces, and mobile apps that work together as one system. I work mainly in <strong>ASP.NET Core</strong> and <strong>React</strong>, with <strong>Flutter</strong> for mobile, and I’m currently extending into AI and machine learning fundamentals.</p>
+        <div class="stack reveal">
+          <div><h3>Backend</h3><ul><li>C#</li><li>ASP.NET Core</li><li>SQL Server</li><li>Entity Framework</li></ul></div>
+          <div><h3>Frontend</h3><ul><li>React</li><li>JavaScript</li><li>HTML5 / CSS3</li><li>Tailwind CSS, Bootstrap</li></ul></div>
+          <div><h3>Mobile &amp; Tools</h3><ul><li>Flutter / Dart</li><li>Git &amp; GitHub</li><li>Visual Studio</li></ul></div>
+        </div>
+      </div>
+      <div class="arch-wrap reveal">
+        <div class="arch">
+          <img src="images/alaa.png" alt="Illustrated portrait of Alaa: a woman in a black hijab and light blue top, with red lipstick" width="640" height="689">
+        </div>
+        <div class="burst" aria-hidden="true"></div>
+        <div class="spark" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="in tools">
+      <h3 class="tools-title reveal">Tools &amp; technologies</h3>
+      <ul class="tool-grid reveal" aria-label="Tools and technologies">
+        <li class="tool"><svg aria-hidden="true"><use href="#i-csharp"/></svg><span>C#</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-dotnetcore"/></svg><span>ASP.NET Core</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-microsoftsqlserver"/></svg><span>SQL Server</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-entityframeworkcore"/></svg><span>EF Core</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-react"/></svg><span>React</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-nextjs"/></svg><span>Next.js</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-typescript"/></svg><span>TypeScript</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-javascript"/></svg><span>JavaScript</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-html5"/></svg><span>HTML5</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-css3"/></svg><span>CSS3</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-tailwindcss"/></svg><span>Tailwind CSS</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-bootstrap"/></svg><span>Bootstrap</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-flutter"/></svg><span>Flutter</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-dart"/></svg><span>Dart</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-git"/></svg><span>Git</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></li>
+        <li class="tool"><svg aria-hidden="true"><use href="#i-visualstudio"/></svg><span>Visual Studio</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="band services-band" id="services">
     <div class="checker" aria-hidden="true"></div>
     <div class="in">
@@ -584,6 +596,17 @@
 </footer>
 <script>
   (function () {
+    const links = [...document.querySelectorAll('nav a')];
+    function markSection() {
+      const current = links.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= 100).pop();
+      const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      for (const link of links) {
+        if (end ? link.hash === '#contact' : link === current) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    addEventListener('scroll', markSection, {passive:true});
+    markSection();
     var items = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
       items.forEach(function (el) { el.classList.add('is-in'); });
