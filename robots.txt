@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio1-nu-steel.vercel.app/sitemap.xml
