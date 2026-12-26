@@ -60,3 +60,4 @@ dialog::backdrop{background:#171228aa}
 html{scroll-padding-top:130px}
 }
 .art>svg{left:0}.hero h1{letter-spacing:-.035em}
+.art img{width:86%;height:86%;left:7%;bottom:10%;object-fit:cover;object-position:center top;border:6px solid var(--paper);border-radius:50%;filter:none}
