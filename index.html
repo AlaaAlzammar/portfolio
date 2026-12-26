@@ -131,9 +131,6 @@
 }
 </script>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #faf6f0; --white: #fff; --ink: #000;
@@ -385,6 +382,7 @@
     .shot-wrap .burst { right: -12px; bottom: -20px; }
   }
 </style>
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -417,24 +415,25 @@
       <a href="#work">Work</a>
       <a href="#services">Services</a>
     </nav>
-    <a class="contact-link" href="#contact">Contact</a>
+    <a class="contact-link" href="#contact">Let’s talk ↗</a>
   </div>
 </header>
 
 <main id="main">
   <section class="band hero" id="top">
-    <div class="burst" aria-hidden="true"></div>
-    <div class="spark" aria-hidden="true"></div>
-    <div class="checker" aria-hidden="true"></div>
-    <div class="in">
-      <p class="kicker">Full-Stack Developer in Gaza, Palestine</p>
-      <h1>Alaa<br>Alzammar</h1>
-      <p class="tagline">Building end-to-end software, from database to interface.</p>
-      <p class="lede">I build APIs with ASP.NET Core and SQL Server, web interfaces with React, and mobile apps with Flutter.</p>
-      <div class="btns">
-        <a class="btn primary" href="#work">See my work</a>
-        <a class="btn" href="https://github.com/AlaaAlzammar" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/alaa-alzammar-623b07403/" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="stage">
+      <div class="intro">
+        <div class="hello">Hey, I’m</div>
+        <h1>Alaa<br>Alzammar</h1>
+        <p>Full-stack developer based in Gaza, Palestine.<br>I build APIs, websites and mobile apps.</p>
+        <div class="actions"><a href="#work">See my work ↓</a><button id="random" hidden>Surprise me ✦</button></div>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 500 500" aria-hidden="true"><circle cx="250" cy="250" r="202" stroke="#ffca31" stroke-width="92" stroke-linecap="round" stroke-dasharray="1 69.5" fill="#ffca31"/></svg>
+        <img src="images/alaa.png" alt="Illustrated portrait of Alaa Alzammar" fetchpriority="high">
+        <div class="code" aria-hidden="true">&lt;/&gt;</div>
+        <div class="atom" aria-hidden="true"><svg><use href="#i-react"/></svg></div>
+        <span aria-hidden="true">✦</span><span aria-hidden="true">✦</span>
       </div>
     </div>
   </section>
@@ -458,13 +457,6 @@
           <div><h3>Frontend</h3><ul><li>React</li><li>JavaScript</li><li>HTML5 / CSS3</li><li>Tailwind CSS, Bootstrap</li></ul></div>
           <div><h3>Mobile &amp; Tools</h3><ul><li>Flutter / Dart</li><li>Git &amp; GitHub</li><li>Visual Studio</li></ul></div>
         </div>
-      </div>
-      <div class="arch-wrap reveal">
-        <div class="arch">
-          <img src="images/alaa.png" alt="Illustrated portrait of Alaa: a woman in a black hijab and light blue top, with red lipstick" width="640" height="689">
-        </div>
-        <div class="burst" aria-hidden="true"></div>
-        <div class="spark" aria-hidden="true"></div>
       </div>
     </div>
     <div class="in tools">
@@ -672,6 +664,26 @@
     </div>
   </section>
 </main>
+<dialog aria-labelledby="pick-title"><button id="close" aria-label="Close preview">×</button><div id="pick"></div><button id="again">Another project ↻</button></dialog>
+<script>
+const projects = [...document.querySelectorAll('.project')];
+const modal = document.querySelector('dialog');
+let previous;
+function surprise(){
+  const pool = projects.filter(item => item !== previous);
+  previous = pool[Math.floor(Math.random()*pool.length)];
+  const card = previous.cloneNode(true);
+  card.removeAttribute('id'); card.className = 'project';
+  card.querySelector('h3').id = 'pick-title';
+  document.querySelector('#pick').replaceChildren(card);
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+}
+const trigger = document.querySelector('#random');
+trigger.hidden = false;
+trigger.onclick = document.querySelector('#again').onclick = surprise;
+document.querySelector('#close').onclick = () => modal.close();
+</script>
 
 <footer>
   <div class="in">

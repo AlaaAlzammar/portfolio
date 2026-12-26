@@ -1,0 +1,62 @@
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
+:root{--paper:#fff6dd;--ink:#251827;--gold:#ffca31;--red:#b02b32;--blue:#69ccfa}
+.topbar{padding:20px 5%}
+.topbar nav,.topbar .brand,.contact-link,.actions>* ,dialog button{border:none;background:var(--paper);color:var(--ink);box-shadow:0 5px #28204635;font:700 18px Fredoka,sans-serif}
+.topbar .brand{background:var(--gold);font-size:29px;padding:5px 15px 8px;border-radius:15px;transform:rotate(-5deg);text-shadow:none}
+.topbar nav{padding:4px 12px;gap:4px}
+.contact-link,.actions>*,dialog button{padding:15px 24px;background:var(--gold);border-radius:50px;text-decoration:none;cursor:pointer;transition:transform .2s}
+.actions>*:hover,.contact-link:hover,dialog button:hover{transform:translateY(-4px) rotate(-3deg)}
+.band.hero{padding:0;background:radial-gradient(ellipse at 35% 30%,#88defc,#39b6ef 76%,#289fdf)}
+.stage{max-width:1500px;margin:auto;position:relative;min-height:clamp(630px,92svh,920px);display:flex;align-items:center;padding:114px 6% 74px}
+.intro{z-index:2}
+.hello,.hero h1,h2,.marquee,.project h3{font-family:Fredoka,sans-serif}
+.hello{font-size:clamp(28px,3vw,48px);transform:rotate(-5deg);width:fit-content}
+.hero h1{font-size:min(10.2vw,153px);color:var(--paper);line-height:.86;letter-spacing:-.055em;text-transform:none;transform:rotate(-4deg);margin:0 0 .31em -.04em;text-shadow:0 .044em #217daf70}
+.intro p{font-size:clamp(17px,1.55vw,24px);line-height:1.4;font-weight:650;margin:0}
+.actions{display:flex;gap:14px;margin-top:26px}
+#random{background:var(--paper)}
+.art{position:absolute;bottom:0;right:3%;width:min(44%,73svh);aspect-ratio:1}
+.art>svg{width:100%;position:absolute;bottom:3%}
+.art img{position:absolute;width:92%;bottom:0;left:2%;filter:drop-shadow(0 -5px var(--paper)) drop-shadow(5px 0 var(--paper)) drop-shadow(-5px 0 var(--paper))}
+.art div{position:absolute;box-shadow:0 6px #39203940;display:grid;place-items:center}
+.code{top:12%;left:3%;background:#ff654c;color:white;font:700 min(3.6vw,54px) Fredoka;border-radius:24%;width:22%;aspect-ratio:1.35;rotate:-14deg}
+.atom{bottom:19%;right:1%;width:19%;aspect-ratio:1;border-radius:50%;background:var(--paper);rotate:13deg}
+.atom svg{width:76%;height:76%;fill:#146090}
+.art span{position:absolute;color:var(--paper);font-size:min(6vw,96px);top:-4%;right:9%}
+.art span:last-child{top:61%;left:-5%;font-size:4vw}
+@media(prefers-reduced-motion:no-preference){.art div{animation:bob 3s ease-in-out infinite alternate}.art .atom{animation-delay:-2s}@keyframes bob{to{transform:translateY(-14px)}}}
+.marquee{background:var(--gold);color:var(--ink);padding:14px 0}
+.in.about{display:block}
+.about p{max-width:74ch}
+.work-band{background:#a7e5ff}
+.band h2,.project.featured h3{text-transform:none;letter-spacing:-.04em}
+.project,.service,.project.featured{border:none;border-radius:30px;box-shadow:0 6px #25182726}
+.project.featured{background:var(--gold)}
+dialog{width:min(550px,92vw);background:var(--paper);border:none;border-radius:30px;padding:16px;color:var(--ink)}
+dialog::backdrop{background:#171228aa}
+#close{position:absolute;right:10px;top:10px;z-index:3;padding:6px 15px;font-size:28px}
+#again{margin-top:18px}
+#pick .project{padding:28px 22px;transform:none}
+@media(max-width:960px){
+.topbar nav a{padding:0 9px}
+.actions>*{padding:14px 17px;font-size:16px}
+}
+@media(max-width:760px){
+.topbar{display:grid;grid-template-columns:1fr 1fr;padding:12px 5%;row-gap:10px}
+.topbar .brand{font-size:23px}
+.topbar nav{grid-row:2;grid-column:1/-1;justify-self:center;justify-content:space-around;width:min(100%,390px);padding:0 4px}
+.topbar nav a{font-size:15px;padding:0 5px}
+.contact-link{grid-row:1;grid-column:2;font-size:16px;padding:10px 16px}
+.stage{display:block;text-align:center;padding:138px 0 0;min-height:0}
+.hello{margin:auto;font-size:23px}
+.hero h1{font-size:min(17.7vw,108px);margin-bottom:.4em}
+.intro p{font-size:clamp(14px,3.85vw,19px)}
+.actions{justify-content:center;margin-top:18px;gap:10px}
+.actions>*{padding:13px 14px;font-size:15px}
+.art{position:relative;width:min(79%,390px);margin:32px auto 0;right:auto}
+.code{font-size:min(6vw,32px)}
+.art span{font-size:11vw}
+html{scroll-padding-top:130px}
+}
+.art>svg{left:0}.hero h1{letter-spacing:-.035em}
