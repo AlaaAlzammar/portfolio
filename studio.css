@@ -87,3 +87,32 @@ html{scroll-padding-top:130px}
 #work{scroll-margin-top:-72px;padding-top:124px}
 @media(max-width:760px){#work{scroll-margin-top:-130px;padding-top:162px;min-height:100svh}}
 .poster{backface-visibility:hidden}
+.hello{font-size:min(2.45vw,36px);margin-bottom:.45em}
+.hero h1{font-size:min(9.35vw,140px);line-height:.93}
+.hero h1 span{color:#dc241d;text-shadow:0 .036em #fff6dd,0 .075em #206f995e}
+footer{background:#ffb622;color:#331c18;padding:0 0 20px;border:none}
+.signature{background:#fff1cc;position:relative;font:700 2vw Fredoka;padding-bottom:6vw}
+.signature svg{display:block;width:100%}
+.signature span{position:absolute;background:var(--gold);padding:.38em .85em;clip-path:polygon(0 0,100% 0,98% 22%,100% 49%,98% 77%,100% 100%,0 100%,2% 72%,0 43%,2% 20%)}
+.signature span:nth-of-type(1){left:7%;top:53%;rotate:-7deg}
+.signature span:nth-of-type(2){left:57%;top:12%;rotate:6deg}
+.signature span:nth-of-type(3){left:36%;top:58%;rotate:-4deg;background:#d8311f;color:white}
+.keyfriends{display:flex;justify-content:center;align-items:end;gap:1vw;margin:-4vw auto 2vw;position:relative}
+.keyfriends i{display:grid;place-items:center;align-content:center;gap:.28em;background:#ff7151;width:10vw;height:10vw;border-radius:22%;font:700 2.5vw Fredoka;box-shadow:inset 0 -.65vw #45182b33,inset 0 .45vw #ffffff59,0 .4vw #6f351a33;rotate:-7deg}
+.keyfriends i:before{content:"";width:1.65em;height:.85em;background:radial-gradient(ellipse .12em .17em at 20% 40%,#291828 96%,transparent),radial-gradient(ellipse .12em .17em at 80% 40%,#291828 96%,transparent),radial-gradient(circle .23em at 50% 60%,#291828 97%,transparent);clip-path:polygon(0 0,35% 0,35% 61%,65% 61%,65% 0,100% 0,100% 100%,0 100%)}
+.keyfriends i:nth-child(2){background:#85dfff;rotate:6deg;height:12vw}
+.keyfriends i:nth-child(3){background:#ffe552;rotate:-4deg}
+.keyfriends i:nth-child(4){background:#c59aff;rotate:7deg;height:11vw}
+.keyfriends i:nth-child(5){background:#88efcb}
+.keyfriends i:nth-child(6){background:#fff1cc;rotate:5deg;height:12vw}
+footer a{text-decoration:underline}
+footer a:hover{color:#832021}
+@media(max-width:760px){
+.hello{font-size:clamp(19px,5.4vw,28px)}
+.hero h1{font-size:min(16.6vw,102px)}
+.signature{font-size:3.1vw;padding:8vw 0 13vw}
+.signature span:nth-of-type(2){top:17%}
+.signature span:nth-of-type(3){top:61%}
+.keyfriends i{width:14vw;height:14vw!important;font-size:3.6vw}
+footer .in{justify-content:center;gap:0;text-align:center;padding-top:14px}
+}
