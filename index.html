@@ -408,14 +408,22 @@
 
 <header class="top">
   <div class="topbar">
-    <a class="brand" href="#top">alaa<span>.</span>dev</a>
-    <nav aria-label="Primary">
+    <div class="wordmark">
+      <a href="#top" aria-label="Alaa home">Alaa.</a>
+      <button id="menuToggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="primary"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+    <nav id="primary" aria-label="Primary">
       <a href="#top">Home</a>
       <a href="#about">About</a>
-      <a href="#work">Work</a>
       <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <a class="contact-link" href="#contact">Let’s talk ↗</a>
+    <div class="utilities">
+      <button id="sound" aria-label="Sound effects" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path class="waves" d="M16 8Q19 12 16 16M19 5Q25 12 19 19"/><path class="mute" d="M16 10l5 5m0-5-5 5"/></svg>
+      </button>
+      <a href="#work">Projects <b id="totalProjects">7</b></a>
+    </div>
   </div>
 </header>
 
@@ -818,6 +826,51 @@ byId('gallery').onkeydown=e=>{
 };
 byId('gallery').hidden=false;
 spin(0);
+</script>
+<script>
+const menuButton = byId('menuToggle');
+const header = document.querySelector('.topbar');
+function setMenu(open){
+  menuButton.setAttribute('aria-expanded', String(open));
+  header.classList.toggle('expanded', open);
+}
+menuButton.onclick = () => setMenu(!header.classList.contains('expanded'));
+document.addEventListener('click', event => {
+  if(!menuButton.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if(event.key === 'Escape' && header.classList.contains('expanded')){
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+header.addEventListener('focusout',event=>{
+  if(!header.contains(event.relatedTarget)) setMenu(false);
+});
+byId('totalProjects').textContent = projects.length;
+const sound = byId('sound');
+let audioContext;
+sound.onclick = () => {
+  const enabled = sound.getAttribute('aria-pressed') !== 'true';
+  if(enabled){
+    audioContext ??= new AudioContext();
+    audioContext.resume();
+  }
+  sound.setAttribute('aria-pressed',String(enabled));
+};
+document.addEventListener('click',event=>{
+  if(sound.getAttribute('aria-pressed') !== 'true' || !event.target.closest('a,button')) return;
+  const tone = audioContext.createOscillator();
+  const volume = audioContext.createGain();
+  const now = audioContext.currentTime;
+  tone.frequency.setValueAtTime(640,now);
+  tone.frequency.exponentialRampToValueAtTime(240,now+.085);
+  volume.gain.setValueAtTime(.045,now);
+  volume.gain.exponentialRampToValueAtTime(.0001,now+.095);
+  tone.connect(volume).connect(audioContext.destination);
+  tone.start(now);
+  tone.stop(now+.1);
+});
 </script>
 </body>
 </html>

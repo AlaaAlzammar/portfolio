@@ -116,3 +116,31 @@ footer a:hover{color:#832021}
 .keyfriends i{width:14vw;height:14vw!important;font-size:3.6vw}
 footer .in{justify-content:center;gap:0;text-align:center;padding-top:14px}
 }
+header .topbar{--bar:54px;position:relative;display:flex;justify-content:space-between;align-items:center;color:#3c1c0e;padding:18px 4%}
+.topbar .wordmark,.utilities a,#sound,#primary{background:#fffaf0;box-shadow:0 6px #47260c36;border-radius:40px}
+.topbar .wordmark{background:#ffca31;display:flex;align-items:center;border-radius:16px;transform:rotate(-4deg);height:var(--bar)}
+.wordmark a{font:700 36px Fredoka;letter-spacing:-.06em;padding:0 18px}
+.topbar button{display:grid;place-items:center;border:none;color:inherit;cursor:pointer;width:var(--bar);height:var(--bar)}
+.topbar button svg{width:24px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5;fill:none}
+#menuToggle,#sound[aria-pressed=false] .waves,#sound[aria-pressed=true] .mute{display:none}
+.utilities{display:flex;gap:12px}
+.utilities a{padding:0 14px 0 22px;gap:14px;font:700 19px Fredoka;height:var(--bar)}
+.utilities b{display:grid;place-items:center;border-radius:50%;background:#3c1c0e;color:#fff6dd;width:32px;height:32px;font-size:17px}
+#primary{position:absolute;left:50%;transform:translateX(-50%);padding:5px}
+#primary a:hover,.utilities a:hover,#sound:hover{background:var(--gold)}
+@media(max-width:960px){
+header .topbar{--bar:clamp(46px,12vw,58px);padding:16px 3%}
+#menuToggle{display:grid;background:none;width:42px;border-radius:14px}
+.wordmark a{padding:0 0 0 12px;font-size:clamp(26px,7.5vw,36px)}
+.utilities{gap:8px}
+.utilities a{font-size:clamp(15px,4.4vw,19px);gap:9px;padding:0 10px 0 14px}
+.utilities b{width:28px;height:28px;font-size:15px}
+#primary{display:none;top:100%;left:3%;transform:none;width:185px;border-radius:22px;padding:8px}
+.expanded #primary{display:grid}
+#primary a{padding:0 16px;font-size:18px}
+}
+@media(max-width:760px){
+.stage{padding-top:110px}
+html{scroll-padding-top:86px}
+#work{scroll-margin-top:-86px;padding-top:110px}
+}
