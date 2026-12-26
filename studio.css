@@ -61,3 +61,29 @@ html{scroll-padding-top:130px}
 }
 .art>svg{left:0}.hero h1{letter-spacing:-.035em}
 .art img{width:86%;height:86%;left:7%;bottom:10%;object-fit:cover;object-position:center top;border:6px solid var(--paper);border-radius:50%;filter:none}
+.ribbon{background:#39b6ef;overflow:hidden}
+.ribbon svg{width:100%;display:block;font:700 71px Fredoka}
+.work-band{background:linear-gradient(#1697d0,#45bdef);padding:52px 0 65px;text-align:center}
+.work-band h2{font:700 clamp(36px,6.6vw,108px)/1 Fredoka;color:var(--paper);margin:0}
+#gallery:not([hidden])~*{display:none}
+#turntable{--size:min(33vw,27svh,242px);--radius:calc(var(--size)*1.14);perspective:calc(var(--size)*4.8);display:grid;place-items:center;height:calc(var(--size)*1.8);touch-action:pan-y;cursor:grab;user-select:none;margin:14px auto}
+#wheel{width:var(--size);height:calc(var(--size)*1.65);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.76,.22,1)}
+#wheel.moving{transition:none;cursor:grabbing}
+.poster{position:absolute;inset:0;width:100%;height:100%;padding:8% 6%;border:5px solid var(--paper);border-radius:12% / 7%;background:var(--gold);color:#311a17;cursor:inherit;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;font:700 calc(var(--size)*.064) Fredoka;box-shadow:0 10px 0 #13699744}
+.poster:nth-child(2n){background:#ff8266}
+.poster:nth-child(3n){background:#bba6ff}
+.poster:nth-child(4n){background:#88efcb}
+.poster strong{font-size:2.1em;line-height:1}
+.poster svg{width:78%;height:52%;fill:currentColor}
+.poster:has(img) svg{height:12%}
+.poster img{width:124%;height:42%;object-fit:cover;object-position:top;border-block:3px solid var(--paper);pointer-events:none}
+.spin-controls{display:flex;align-items:center;justify-content:center;gap:24px;color:#201923;font:700 18px Fredoka}
+.spin-controls output{display:block;font-size:14px}
+.spin-controls button,#details{font:700 24px Fredoka;border:none;background:var(--paper);width:48px;height:48px;border-radius:30px;cursor:pointer;color:var(--ink);box-shadow:0 5px #126a9955}
+#details{background:var(--gold);width:auto;padding:0 24px;margin-top:20px;font-size:18px}
+.spin-controls button:hover,#details:hover{transform:translateY(-3px)}
+@media(max-width:760px){.ribbon svg{width:165%;margin-left:-32.5%}#turntable{--size:36vw}.poster{border-width:3px}}
+@media(prefers-reduced-motion:reduce){#wheel{transition:none}}
+#work{scroll-margin-top:-72px;padding-top:124px}
+@media(max-width:760px){#work{scroll-margin-top:-130px;padding-top:162px;min-height:100svh}}
+.poster{backface-visibility:hidden}

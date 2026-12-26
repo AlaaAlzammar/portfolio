@@ -438,14 +438,15 @@
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <ul><li>Full-Stack</li><li>REST APIs</li><li>Databases</li><li>Web Apps</li><li>Mobile Apps</li><li>Dashboards</li><li>Arabic &amp; RTL</li></ul>
-      <ul><li>Full-Stack</li><li>REST APIs</li><li>Databases</li><li>Web Apps</li><li>Mobile Apps</li><li>Dashboards</li><li>Arabic &amp; RTL</li></ul>
-    </div>
-  </div>
+  <div class="ribbon" aria-hidden="true">
+  <svg viewBox="0 0 1600 310">
+    <path d="M-100 280 Q800 -145 1700 280 V320 H-100Z" fill="#fff6dd"/>
+    <path id="arc" d="M-100 280 Q800 -145 1700 280" stroke="#391a10" stroke-width="110" fill="none"/>
+    <text dy="23" fill="#ffca31"><textPath href="#arc" id="crawl">Full-stack ✦ REST APIs ✦ Databases ✦ Web apps ✦ Mobile apps ✦ </textPath></text>
+  </svg>
+</div>
 
-  <section class="band about-band" id="about">
+<section class="band about-band" id="about">
     <div class="checker" aria-hidden="true"></div>
     <div class="in about">
       <div>
@@ -485,9 +486,16 @@
 
   <section class="band work-band" id="work">
     <div class="in">
-      <span class="chip">Projects</span>
-      <h2 class="reveal">Selected <span class="red">projects</span></h2>
-
+      <h2>Selected projects.</h2>
+      <div id="gallery" hidden role="region" aria-label="Projects" aria-roledescription="carousel">
+        <div id="turntable" tabindex="0" aria-label="Drag or use left and right arrow keys to spin"><div id="wheel"></div></div>
+        <div class="spin-controls">
+          <button id="backward" aria-label="Previous project">←</button>
+          <div>Drag to spin <output id="count"></output></div>
+          <button id="forward" aria-label="Next project">→</button>
+        </div>
+        <button id="details">View project ↗</button>
+      </div>
       <div class="work-grid">
         <article id="spaceara" class="project featured reveal">
           <div class="shot-wrap">
@@ -672,7 +680,11 @@ let previous;
 function surprise(){
   const pool = projects.filter(item => item !== previous);
   previous = pool[Math.floor(Math.random()*pool.length)];
-  const card = previous.cloneNode(true);
+  showProject(previous);
+}
+function showProject(project){
+  previous = project;
+  const card = project.cloneNode(true);
   card.removeAttribute('id'); card.className = 'project';
   card.querySelector('h3').id = 'pick-title';
   document.querySelector('#pick').replaceChildren(card);
@@ -709,6 +721,86 @@ document.querySelector('#close').onclick = () => modal.close();
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
   })();
+</script>
+<script>
+const crawl = document.querySelector('#crawl');
+const phrase = crawl.textContent;
+crawl.textContent = phrase.repeat(4);
+document.fonts.ready.then(() => {
+  const length = crawl.getComputedTextLength()/4;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const move = document.createElementNS('http://www.w3.org/2000/svg','animate');
+  for(const [key,value] of Object.entries({attributeName:'startOffset',from:0,to:-length,dur:'25s',repeatCount:'indefinite'})) move.setAttribute(key,value);
+  crawl.append(move);
+});
+const byId = id => document.getElementById(id);
+const stage = byId('turntable'), wheel = byId('wheel'), total = projects.length;
+const titles = ['Spaceara','Gaza Towing & Repair','Internship Manager','Salus','Inventory Manager','TaskApi','FoodGo'];
+const icons = ['dotnetcore','nextjs','microsoftsqlserver','typescript','csharp','dotnetcore','flutter'];
+let position = 0, start, origin, pointer, moved;
+const wrap = n => (n%total+total)%total;
+function spin(n){
+  position = n;
+  wheel.style.transform = 'translateZ(calc(-1 * var(--radius))) rotateY('+(-360*n/total)+'deg)';
+  const index = wrap(Math.round(n));
+  byId('count').textContent = (index+1)+' / '+total;
+  byId('details').setAttribute('aria-label','View '+titles[index]);
+  [...wheel.children].forEach((item,i)=>item.tabIndex=i===index?0:-1);
+}
+projects.forEach((project,i)=>{
+  const face = document.createElement('button');
+  face.className='poster';
+  face.style.transform='rotateY('+(360*i/total)+'deg) translateZ(var(--radius))';
+  face.innerHTML='<small>0'+(i+1)+' / 07</small><strong>'+titles[i]+'</strong><svg aria-hidden="true"><use href="#i-'+icons[i]+'"/></svg>';
+  const photo = project.querySelector('img');
+  if(photo){
+    const img=photo.cloneNode();
+    img.loading='eager';
+    img.draggable=false;
+    face.append(img);
+  }
+  const tag = document.createElement('span');
+  tag.textContent = [...project.querySelectorAll('.tags li')].slice(0,2).map(x=>x.textContent).join(' · ');
+  face.append(tag);
+  face.onclick=e=>{
+    if(e.detail && moved) return;
+    const delta=wrap(i-wrap(position));
+    if(!delta) showProject(project);
+    else spin(position+(delta>total/2?delta-total:delta));
+  };
+  wheel.append(face);
+});
+stage.onpointerdown=e=>{
+  if(!e.isPrimary || e.button!==0) return;
+  start=e.clientX; origin=position; pointer=e.pointerId; moved=false;
+};
+stage.onpointermove=e=>{
+  if(e.pointerId!==pointer) return;
+  const dx=e.clientX-start;
+  if(!moved && Math.abs(dx)<6) return;
+  moved=true;
+  stage.setPointerCapture(pointer);
+  wheel.classList.add('moving');
+  spin(origin-dx/(wheel.offsetWidth*.84));
+};
+function release(e){
+  if(pointer!==e.pointerId) return;
+  pointer=null;
+  wheel.classList.remove('moving');
+  spin(Math.round(position));
+}
+stage.onpointerup=stage.onpointercancel=stage.onpointerleave=release;
+byId('backward').onclick=()=>spin(Math.round(position)-1);
+byId('forward').onclick=()=>spin(Math.round(position)+1);
+byId('details').onclick=()=>showProject(projects[wrap(Math.round(position))]);
+byId('gallery').onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  spin(Math.round(position)+(e.key==='ArrowLeft'?-1:1));
+  if(stage.contains(e.target)) wheel.children[wrap(position)].focus({preventScroll:true});
+};
+byId('gallery').hidden=false;
+spin(0);
 </script>
 </body>
 </html>
